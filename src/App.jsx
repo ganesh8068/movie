@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import Layout from './components/Layout';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -12,14 +13,16 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        {/* <Route path="/:city/movies" element={<CityMovies />} /> */}
-        <Route path="/movies/:id" element={<MovieDetail />} />
-        <Route path="/movies/:movieId/theatres/:theatreId" element={<ShowTimePage />} />
-        <Route path="/booking-success" element={<BookingPage />} />
-        <Route path="/my-bookings" element={<MyBookings />} />
+        
+        <Route element={<Layout><Outlet /></Layout>}>
+          <Route path="/" element={<Home />} />
+          <Route path="/movies/:id" element={<MovieDetail />} />
+          <Route path="/movies/:movieId/theatres/:theatreId" element={<ShowTimePage />} />
+          <Route path="/booking-success" element={<BookingPage />} />
+          <Route path="/my-bookings" element={<MyBookings />} />
+        </Route>
       </Routes>
     </Router>
   );

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import useStore from '../store/useStore';
-import Layout from '../components/Layout';
 import { fetchMovieById } from '../api/movieApi';
 
 const MovieDetail = () => {
@@ -31,83 +30,96 @@ const MovieDetail = () => {
         }
     }, [selectedState, loadCinemas]);
 
-    if (loading) return <Layout><div className="text-center py-20 text-gray-600">Loading...</div></Layout>;
-    if (!movie) return <Layout><div className="text-center py-20 text-gray-600">Movie not found</div></Layout>;
+    if (loading) return <div className="text-center py-20 text-gray-400">Loading...</div>;
+    if (!movie) return <div className="text-center py-20 text-gray-400">Movie not found</div>;
 
     const handleCinemaClick = (theatreId) => {
         navigate(`/movies/${id}/theatres/${theatreId}`);
     };
 
     return (
-        <Layout>
-            <div className="bg-gradient-to-b from-green-50 to-white">
-                {/* Movie Header */}
-                <div className="bg-gradient-to-r from-green-600 to-green-500 text-white py-12 shadow-lg">
-                    <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-8 items-center md:items-start">
-                        <img
-                            src={movie.poster}
-                            alt={movie.title}
-                            className="w-64 rounded-xl shadow-2xl border-4 border-white/20"
-                            onError={(e) => { e.target.src = 'https://placehold.co/300x450?text=No+Poster'; }}
-                        />
-                        <div>
-                            <h1 className="text-4xl md:text-5xl font-bold mb-4">{movie.title}</h1>
-                            <div className="flex items-center gap-4 text-green-50 mb-6">
-                                <span className="flex items-center bg-white/20 px-3 py-1 rounded-full">
-                                    <i className="fas fa-star text-yellow-300 mr-1"></i>
-                                    <span className="font-semibold">{movie.rating}</span>
+        <div className="bg-gray-950 min-h-screen pb-12">
+            {/* Movie Header */}
+            <div className="relative">
+                {/* Background Banner with Overlay - Optional, if we had a backdrop image */}
+                <div className="absolute inset-0 bg-green-900/10"></div>
+                
+                <div className="relative bg-gradient-to-r from-gray-900 to-gray-800 text-white py-12 shadow-xl border-b border-gray-800">
+                    <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-8 items-center md:items-start group">
+                        <div className="relative flex-shrink-0">
+                            <img
+                                src={movie.poster}
+                                alt={movie.title}
+                                className="w-64 rounded-xl shadow-2xl shadow-green-500/10 border-2 border-gray-700 bg-gray-800"
+                                onError={(e) => { e.target.src = 'https://placehold.co/300x450/202020/white?text=No+Poster'; }}
+                            />
+                        </div>
+                        <div className="flex-1 text-center md:text-left">
+                            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white text-shadow">{movie.title}</h1>
+                            <div className="flex flex-wrap justify-center md:justify-start items-center gap-4 text-gray-300 mb-6 font-medium">
+                                <span className="flex items-center bg-gray-800/80 px-4 py-1.5 rounded-full border border-gray-700">
+                                    <i className="fas fa-star text-yellow-400 mr-2"></i>
+                                    <span className="text-white">{movie.rating}</span>
                                 </span>
-                                <span className="bg-white/20 px-3 py-1 rounded-full">{movie.year}</span>
-                                <span className="bg-white/20 px-3 py-1 rounded-full">{movie.language}</span>
+                                <span className="bg-gray-800/80 px-4 py-1.5 rounded-full border border-gray-700">{movie.year}</span>
+                                <span className="bg-gray-800/80 px-4 py-1.5 rounded-full border border-gray-700">{movie.language}</span>
                             </div>
-                            <p className="text-green-50 max-w-2xl text-lg leading-relaxed">{movie.plot || "No description available."}</p>
+                            <p className="text-gray-300 max-w-2xl text-lg leading-relaxed">{movie.plot || "No description available."}</p>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                {/* Cinema Listing */}
-                <div className="max-w-7xl mx-auto px-4 py-12">
-                    <h2 className="text-3xl font-bold mb-8 text-gray-900">
-                        Available Cinemas {selectedState ? `in ${selectedState}` : ''}
-                    </h2>
+            {/* Cinema Listing */}
+            <div className="max-w-7xl mx-auto px-4 py-12">
+                <h2 className="text-3xl font-bold mb-8 text-white flex items-center gap-2">
+                    <i className="fas fa-map-marker-alt text-green-500"></i>
+                    Available Cinemas <span className="text-gray-500 text-xl font-normal ml-2">{selectedState ? `in ${selectedState}` : ''}</span>
+                </h2>
 
-                    {loadingCinemas ? (
-                        <div className="flex justify-center py-12">
-                            <div className="animate-spin rounded-full h-12 w-12 border-4 border-green-500 border-t-transparent"></div>
-                        </div>
-                    ) : cinemas.length === 0 ? (
-                        <div className="text-center py-12">
-                            <p className="text-gray-500 text-lg">No cinemas found in this state.</p>
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {cinemas.map(theatre => (
-                                <div
-                                    key={theatre.id}
-                                    onClick={() => handleCinemaClick(theatre.id)}
-                                    className="bg-white p-6 rounded-xl shadow-md border-2 border-gray-100 hover:border-green-500 hover:shadow-xl transition-all cursor-pointer group"
-                                >
-                                    <div className="flex items-start justify-between">
-                                        <div>
-                                            <h3 className="font-bold text-lg text-gray-900 group-hover:text-green-600 transition">
-                                                {theatre.name}
-                                            </h3>
-                                            <p className="text-sm text-gray-500 flex items-center mt-2">
-                                                <i className="fas fa-map-marker-alt mr-1 text-green-600"></i>
-                                                {theatre.location}, {theatre.city}
-                                            </p>
-                                        </div>
+                {loadingCinemas ? (
+                    <div className="flex justify-center py-20">
+                        <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                ) : cinemas.length === 0 ? (
+                    <div className="text-center py-20 bg-gray-900 rounded-2xl border border-gray-800">
+                        <i className="fas fa-film text-gray-700 text-6xl mb-4"></i>
+                        <p className="text-gray-400 text-lg">No cinemas found in this location.</p>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {cinemas.map(theatre => (
+                            <div
+                                key={theatre.id}
+                                onClick={() => handleCinemaClick(theatre.id)}
+                                className="bg-gray-900/50 hover:bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-800 hover:border-green-500/50 hover:shadow-green-500/10 transition-all cursor-pointer group backdrop-blur-sm"
+                            >
+                                <div className="flex items-start justify-between mb-4">
+                                    <div>
+                                        <h3 className="font-bold text-xl text-white group-hover:text-green-400 transition-colors">
+                                            {theatre.name}
+                                        </h3>
+                                        <p className="text-sm text-gray-400 flex items-center mt-2 group-hover:text-gray-300">
+                                            <i className="fas fa-location-arrow mr-2 text-green-600/70"></i>
+                                            {theatre.location}, {theatre.city}
+                                        </p>
                                     </div>
-                                    <div className="mt-4 pt-4 border-t border-gray-200 text-sm text-green-600 font-semibold flex items-center justify-end group-hover:text-green-700 transition">
-                                        Select Shows <i className="fas fa-calendar ml-2"></i>
+                                    <div className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+                                        <i className="fas fa-chevron-right text-gray-500 group-hover:text-green-400"></i>
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                    )}
-                </div>
+                                <div className="pt-4 border-t border-gray-800 flex items-center justify-between text-sm">
+                                    <span className="text-gray-500">Next Show: <span className="text-green-400 font-mono">10:00 AM</span></span>
+                                    <span className="text-green-500 font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                                        Book Tickets <i className="fas fa-ticket-alt"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                )}
             </div>
-        </Layout>
+        </div>
     );
 };
 
