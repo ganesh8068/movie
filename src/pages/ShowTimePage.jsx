@@ -101,7 +101,7 @@ const ShowTimePage = () => {
                 <p className="mb-6 text-gray-400">Please select a state to view showtimes.</p>
                 <button 
                     onClick={() => navigate('/')} 
-                    className="bg-green-600 text-white px-8 py-3 rounded-full font-bold hover:bg-green-500 transition shadow-lg shadow-green-600/30"
+                    className="bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-violet-600 transition shadow-lg shadow-primary/30"
                 >
                     Go to Home
                 </button>
@@ -114,7 +114,7 @@ const ShowTimePage = () => {
             <p className="text-gray-400 mb-8">{movie.title} @ {theatre.name}</p>
 
             {/* Date Selection */}
-            <h3 className="font-bold mb-4 flex items-center text-white"><i className="fas fa-calendar mr-2 text-green-500"></i> Select Date</h3>
+            <h3 className="font-bold mb-4 flex items-center text-white"><i className="fas fa-calendar mr-2 text-primary"></i> Select Date</h3>
             <div className="flex gap-4 overflow-x-auto pb-4 mb-8 custom-scrollbar">
                 {dates.map(date => (
                     <button
@@ -123,8 +123,8 @@ const ShowTimePage = () => {
                             setSelectedDate(date);
                         }}
                         className={`min-w-[100px] p-4 rounded-xl border-2 transition-all flex flex-col items-center ${format(date, 'yyyy-MM-dd') === format(selectedDate, 'yyyy-MM-dd')
-                            ? 'bg-gradient-to-r from-green-600 to-green-500 text-white border-green-600 shadow-lg shadow-green-500/20'
-                            : 'bg-gray-800 hover:border-green-500 border-gray-700 text-gray-300 hover:bg-gray-750'
+                            ? 'bg-gradient-to-r from-primary to-secondary text-white border-primary shadow-lg shadow-primary/20'
+                            : 'bg-gray-800 hover:border-primary border-gray-700 text-gray-300 hover:bg-gray-750'
                             }`}
                     >
                         <span className="text-sm opacity-80">{format(date, 'EEE')}</span>
@@ -135,7 +135,7 @@ const ShowTimePage = () => {
             </div>
 
             {/* Time Selection */}
-            <h3 className="font-bold mb-4 flex items-center text-white"><i className="fas fa-clock mr-2 text-green-500"></i> Select Time</h3>
+            <h3 className="font-bold mb-4 flex items-center text-white"><i className="fas fa-clock mr-2 text-primary"></i> Select Time</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                 {SHOWTIMES.map(time => (
                     <button
@@ -144,8 +144,8 @@ const ShowTimePage = () => {
                             setSelectedTime(time);
                         }}
                         className={`p-4 rounded-lg border font-medium transition-all ${selectedTime === time
-                            ? 'bg-green-600 text-white border-green-600 shadow-lg shadow-green-600/20'
-                            : 'bg-gray-800 hover:border-green-500 border-gray-700 text-gray-300 hover:text-white'
+                            ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20'
+                            : 'bg-gray-800 hover:border-primary border-gray-700 text-gray-300 hover:text-white'
                             }`}
                     >
                         {time}
@@ -157,7 +157,7 @@ const ShowTimePage = () => {
             {selectedTime && (
                 <div className="mb-8 p-6 bg-gray-900 rounded-xl shadow-lg border border-gray-800 animate-fade-in-up">
                     <h3 className="font-bold mb-6 flex items-center text-white text-lg">
-                        <i className="fas fa-ticket-alt mr-2 text-green-500"></i> How many tickets?
+                        <i className="fas fa-ticket-alt mr-2 text-primary"></i> How many tickets?
                     </h3>
                     
                     <div className="flex flex-col md:flex-row justify-between items-center gap-6">
@@ -165,7 +165,7 @@ const ShowTimePage = () => {
                             <button 
                                 onClick={decrementTickets}
                                 disabled={ticketCount <= 1}
-                                className="w-10 h-10 rounded-full bg-gray-700 shadow-sm border border-gray-600 flex items-center justify-center text-gray-300 hover:text-green-400 hover:border-green-500 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                                className="w-10 h-10 rounded-full bg-gray-700 shadow-sm border border-gray-600 flex items-center justify-center text-gray-300 hover:text-primary hover:border-primary disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                             >
                                 <i className="fas fa-minus"></i>
                             </button>
@@ -173,7 +173,7 @@ const ShowTimePage = () => {
                             <button 
                                 onClick={incrementTickets}
                                 disabled={ticketCount >= 10}
-                                className="w-10 h-10 rounded-full bg-gray-700 shadow-sm border border-gray-600 flex items-center justify-center text-gray-300 hover:text-green-400 hover:border-green-500 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                                className="w-10 h-10 rounded-full bg-gray-700 shadow-sm border border-gray-600 flex items-center justify-center text-gray-300 hover:text-primary hover:border-primary disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                             >
                                 <i className="fas fa-plus"></i>
                             </button>
@@ -183,7 +183,7 @@ const ShowTimePage = () => {
                             <span className="text-gray-400 text-sm">Total Amount</span>
                             <div className="flex items-baseline gap-1">
                                 <span className="text-lg text-gray-500">₹</span>
-                                <span className="text-4xl font-bold text-green-500">{ticketCount * PRICE_PER_TICKET}</span>
+                                <span className="text-4xl font-bold text-primary">{ticketCount * PRICE_PER_TICKET}</span>
                             </div>
                             <span className="text-xs text-gray-500 mt-1">{ticketCount} x ₹{PRICE_PER_TICKET}</span>
                         </div>
@@ -196,7 +196,7 @@ const ShowTimePage = () => {
                 <button
                     onClick={handleBooking}
                     disabled={!selectedTime}
-                    className="bg-gradient-to-r from-green-600 to-green-500 text-white px-8 py-3.5 rounded-full font-bold flex items-center disabled:opacity-50 disabled:cursor-not-allowed hover:from-green-700 hover:to-green-600 transition-all shadow-lg shadow-green-500/30 hover:scale-105 active:scale-95"
+                    className="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3.5 rounded-full font-bold flex items-center disabled:opacity-50 disabled:cursor-not-allowed hover:from-violet-600 hover:to-pink-600 transition-all shadow-lg shadow-primary/30 hover:scale-105 active:scale-95"
                 >
                     Confirm Booking <i className="fas fa-arrow-right ml-2"></i>
                 </button>
@@ -205,12 +205,12 @@ const ShowTimePage = () => {
             {/* Countdown Timer Modal */}
             {showTimer && (
                 <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50">
-                    <div className="bg-gray-900 rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl border border-green-500/50 animate-in fade-in zoom-in duration-300 scale-100">
+                    <div className="bg-gray-900 rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl border border-primary/50 animate-in fade-in zoom-in duration-300 scale-100">
                         <div className="text-center">
                             <div className="mb-6">
-                                <div className="w-24 h-24 mx-auto bg-gradient-to-r from-green-600 to-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/50 relative">
+                                <div className="w-24 h-24 mx-auto bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center shadow-lg shadow-primary/50 relative">
                                     <span className="text-5xl font-bold text-white relative z-10">{countdown}</span>
-                                    <div className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-20"></div>
+                                    <div className="absolute inset-0 rounded-full bg-primary animate-ping opacity-20"></div>
                                 </div>
                             </div>
                             <h3 className="text-2xl font-bold text-white mb-2">Processing...</h3>

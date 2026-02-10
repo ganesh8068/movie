@@ -62,10 +62,10 @@ const Home = () => {
         return (
             <div className="mb-12 relative group">
                 <div className="flex items-center justify-between mb-4 px-4 md:px-8">
-                    <h2 className="text-2xl font-bold text-white relative pl-4 after:content-[''] after:absolute after:left-0 after:top-1/2 after:-translate-y-1/2 after:w-1 after:h-6 after:bg-green-500 after:rounded-full">
+                    <h2 className="text-2xl font-bold text-white relative pl-4 after:content-[''] after:absolute after:left-0 after:top-1/2 after:-translate-y-1/2 after:w-1 after:h-6 after:bg-primary after:rounded-full">
                         {title}
                     </h2>
-                    <button className="text-sm text-green-500 hover:text-green-400 font-medium cursor-pointer transition-colors">
+                    <button className="text-sm text-primary hover:text-violet-400 font-medium cursor-pointer transition-colors">
                         View All <i className="fas fa-chevron-right ml-1 text-xs"></i>
                     </button>
                 </div>
@@ -73,13 +73,13 @@ const Home = () => {
                 {/* Scroll Buttons */}
                 <button
                     onClick={() => scroll('left')}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-full bg-gradient-to-r from-gray-950 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-start pl-2 text-white hover:text-green-400"
+                    className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-full bg-gradient-to-r from-gray-950 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-start pl-2 text-white hover:text-primary"
                 >
                     <i className="fas fa-chevron-left text-3xl drop-shadow-lg"></i>
                 </button>
                 <button
                     onClick={() => scroll('right')}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-full bg-gradient-to-l from-gray-950 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-end pr-2 text-white hover:text-green-400"
+                    className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-full bg-gradient-to-l from-gray-950 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-end pr-2 text-white hover:text-primary"
                 >
                     <i className="fas fa-chevron-right text-3xl drop-shadow-lg"></i>
                 </button>
@@ -103,8 +103,8 @@ const Home = () => {
 
     return (
         <div className="min-h-screen pb-12">
-                {/* Header / Top Bar */}
-                <div className="sticky top-0 z-30 bg-gray-950/80 backdrop-blur-md border-b border-gray-800 shadow-sm w-full transition-all duration-300">
+                {/* Header / Top Bar - Adjusted top to 20 (80px) to sit below fixed Navbar */}
+                <div className="sticky top-20 z-30 bg-dark/80 backdrop-blur-md border-b border-gray-800 shadow-sm w-full transition-all duration-300">
                     <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex gap-4 items-center justify-between">
                         
                         {/* Search Bar */}
@@ -113,7 +113,7 @@ const Home = () => {
                             <input
                                 type="text"
                                 placeholder="Search for movies, events, plays, sports and activities"
-                                className="w-full pl-12 pr-4 py-2.5 bg-gray-900 border border-gray-700 rounded-full text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent text-sm transition-all"
+                                className="w-full pl-12 pr-4 py-2.5 bg-gray-900 border border-gray-700 rounded-full text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm transition-all"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                             />
@@ -126,14 +126,14 @@ const Home = () => {
                                 <select
                                     value={selectedState || ''}
                                     onChange={(e) => setState(e.target.value)}
-                                    className="appearance-none bg-transparent text-white font-medium pl-2 pr-6 cursor-pointer focus:outline-none border-b border-transparent hover:border-green-500 transition-colors"
+                                    className="appearance-none bg-transparent text-white font-medium pl-2 pr-6 cursor-pointer focus:outline-none border-b border-transparent hover:border-primary transition-colors"
                                 >
                                     <option value="" disabled>Select</option>
                                     {states.map(state => (
                                         <option key={state.code} value={state.code} className="bg-gray-900">{state.name}</option>
                                     ))}
                                 </select>
-                                <i className="fas fa-caret-down absolute right-0 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none group-hover:text-green-500 transition-colors"></i>
+                                <i className="fas fa-caret-down absolute right-0 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none group-hover:text-primary transition-colors"></i>
                             </div>
                         </div>
                     </div>
@@ -150,7 +150,7 @@ const Home = () => {
                     {searchTerm ? (
                         <div className="px-4 md:px-8 fade-in">
                             <h2 className="text-2xl font-bold text-white mb-6">
-                                Search Results for <span className="text-green-500">"{searchTerm}"</span>
+                                Search Results for <span className="text-primary">"{searchTerm}"</span>
                             </h2>
                             {searchResults.length > 0 ? (
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
@@ -187,8 +187,8 @@ const Home = () => {
                 {(loadingMovies || loadingStates) && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-950">
                         <div className="flex flex-col items-center">
-                            <div className="w-16 h-16 border-4 border-green-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-                            <p className="text-green-500 font-medium">Loading entertainment...</p>
+                            <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                            <p className="text-primary font-medium">Loading entertainment...</p>
                         </div>
                     </div>
                 )}

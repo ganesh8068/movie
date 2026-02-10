@@ -1,36 +1,31 @@
-import React, { useState } from 'react';
-import Sidebar from './Sidebar';
+import React from 'react';
+import Navbar from './Navbar';
 import { Toaster } from 'react-hot-toast';
 
 const Layout = ({ children }) => {
-    const [isCollapsed, setIsCollapsed] = useState(() => {
-        const saved = localStorage.getItem('sidebarCollapsed');
-        return saved === 'true';
-    });
-
-    const toggleSidebar = () => {
-        const newState = !isCollapsed;
-        setIsCollapsed(newState);
-        localStorage.setItem('sidebarCollapsed', newState);
-    };
-
     return (
-        <div className="min-h-screen bg-gray-950 text-gray-100 flex overflow-x-hidden">
-            <Sidebar isCollapsed={isCollapsed} toggleSidebar={toggleSidebar} />
+        <div className="min-h-screen bg-dark text-gray-100 font-sans selection:bg-primary/30 selection:text-white">
+            <Navbar />
             
-            <div 
-                className={`flex-1 flex flex-col transition-all duration-300 ease-in-out relative
-                    ${isCollapsed ? 'ml-0 md:ml-20' : 'ml-0 md:ml-64'} 
-                    w-full
-                `}
-            >
-                <main className="flex-grow w-full">
+            <div className="flex flex-col min-h-screen pt-20"> 
+                <main className="flex-grow w-full relative z-10">
                     {children}
                 </main>
 
-                <footer className="bg-gray-900 border-t border-gray-800 py-8 mt-auto">
+                <footer className="bg-dark-lighter border-t border-white/5 py-12 mt-auto">
                     <div className="max-w-7xl mx-auto px-4 text-center">
-                        <p className="text-gray-500 hover:text-green-500 transition-colors cursor-pointer">
+                        <div className="flex justify-center gap-6 mb-8">
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all duration-300">
+                                <i className="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all duration-300">
+                                <i className="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary transition-all duration-300">
+                                <i className="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                        <p className="text-gray-500 hover:text-primary transition-colors cursor-pointer text-sm">
                             &copy; {new Date().getFullYear()} LPUMoviesPoint. All rights reserved.
                         </p>
                     </div>
@@ -40,9 +35,9 @@ const Layout = ({ children }) => {
                 position="top-center"
                 toastOptions={{
                     style: {
-                        background: '#1f2937',
+                        background: '#1e293b',
                         color: '#fff',
-                        border: '1px solid #374151',
+                        border: '1px solid rgba(255,255,255,0.1)',
                     },
                 }}
             />

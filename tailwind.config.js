@@ -7,9 +7,14 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: '#E50914',
-                dark: '#121212',
-                'dark-lighter': '#1E1E1E'
+                primary: '#8b5cf6', // Violet
+                secondary: '#ec4899', // Pink/Fuchsia
+                dark: '#0f172a', // Slate 900 (Deep Blue-Black)
+                'dark-lighter': '#1e293b', // Slate 800
+                'glass-white': 'rgba(255, 255, 255, 0.1)',
+            },
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
             }
         },
     },

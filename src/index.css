@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-gray-950 text-gray-100 antialiased;
+    @apply bg-dark text-gray-100 antialiased font-sans selection:bg-primary/30 selection:text-white;
   }
 }
 
@@ -25,11 +25,11 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    @apply bg-gray-900;
+    @apply bg-dark;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-gray-700 rounded-full hover:bg-gray-600;
+    @apply bg-dark-lighter rounded-full hover:bg-primary/50 transition-colors;
   }
   
   .text-shadow {

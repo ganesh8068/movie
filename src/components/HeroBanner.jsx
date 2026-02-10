@@ -43,8 +43,8 @@ const HeroBanner = ({ movies, onBookNow }) => {
             {/* Content Container */}
             <div className="relative z-20 container mx-auto px-4 h-full flex flex-col justify-center">
                 <div className="max-w-3xl animate-fade-in-up">
-                    <div className="flex items-center gap-3 mb-4 text-green-400 font-medium tracking-wide text-sm md:text-base">
-                        <span className="bg-green-500/20 px-3 py-1 rounded-full border border-green-500/30 backdrop-blur-sm">
+                    <div className="flex items-center gap-3 mb-4 text-primary font-medium tracking-wide text-sm md:text-base">
+                        <span className="bg-primary/20 px-3 py-1 rounded-full border border-primary/30 backdrop-blur-sm shadow-[0_0_15px_rgba(139,92,246,0.2)]">
                             Now Showing
                         </span>
                         <span className="flex items-center gap-1 text-yellow-400">
@@ -67,14 +67,14 @@ const HeroBanner = ({ movies, onBookNow }) => {
                     <div className="flex flex-wrap gap-4">
                         <button
                             onClick={() => onBookNow(activeMovie.id)}
-                            className="bg-green-600 hover:bg-green-500 text-white px-8 py-3.5 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 shadow-lg shadow-green-600/30 hover:scale-105 active:scale-95"
+                            className="bg-primary hover:bg-violet-600 text-white px-8 py-3.5 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-105 active:scale-95"
                         >
                             <i className="fas fa-ticket-alt"></i>
                             Book Ticket
                         </button>
                         <button
                             onClick={() => onBookNow(activeMovie.id)}
-                            className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 px-8 py-3.5 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 hover:scale-105 active:scale-95"
+                            className="bg-white/5 hover:bg-white/10 backdrop-blur-md text-white border border-white/10 px-8 py-3.5 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 hover:scale-105 active:scale-95 hover:border-white/20"
                         >
                             <i className="fas fa-info-circle"></i>
                             Details
@@ -91,7 +91,7 @@ const HeroBanner = ({ movies, onBookNow }) => {
                         onClick={() => setCurrentSlide(index)}
                         className={`h-1.5 rounded-full transition-all duration-300 ${
                             index === currentSlide 
-                                ? 'w-8 bg-green-500' 
+                                ? 'w-8 bg-primary shadow-[0_0_10px_rgba(139,92,246,0.5)]' 
                                 : 'w-2 bg-gray-600 hover:bg-gray-400'
                         }`}
                         aria-label={`Go to slide ${index + 1}`}

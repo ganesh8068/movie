@@ -41,8 +41,9 @@ const MovieDetail = () => {
         <div className="bg-gray-950 min-h-screen pb-12">
             {/* Movie Header */}
             <div className="relative">
-                {/* Background Banner with Overlay - Optional, if we had a backdrop image */}
-                <div className="absolute inset-0 bg-green-900/10"></div>
+                {/* Background Banner with Overlay */}
+                 <div className="absolute inset-0 bg-primary/10"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
                 
                 <div className="relative bg-gradient-to-r from-gray-900 to-gray-800 text-white py-12 shadow-xl border-b border-gray-800">
                     <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-8 items-center md:items-start group">
@@ -50,7 +51,7 @@ const MovieDetail = () => {
                             <img
                                 src={movie.poster}
                                 alt={movie.title}
-                                className="w-64 rounded-xl shadow-2xl shadow-green-500/10 border-2 border-gray-700 bg-gray-800"
+                                className="w-64 rounded-xl shadow-2xl shadow-primary/20 border-2 border-gray-700 bg-gray-800"
                                 onError={(e) => { e.target.src = 'https://placehold.co/300x450/202020/white?text=No+Poster'; }}
                             />
                         </div>
@@ -73,13 +74,13 @@ const MovieDetail = () => {
             {/* Cinema Listing */}
             <div className="max-w-7xl mx-auto px-4 py-12">
                 <h2 className="text-3xl font-bold mb-8 text-white flex items-center gap-2">
-                    <i className="fas fa-map-marker-alt text-green-500"></i>
+                    <i className="fas fa-map-marker-alt text-primary"></i>
                     Available Cinemas <span className="text-gray-500 text-xl font-normal ml-2">{selectedState ? `in ${selectedState}` : ''}</span>
                 </h2>
 
                 {loadingCinemas ? (
                     <div className="flex justify-center py-20">
-                        <div className="w-12 h-12 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+                        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
                     </div>
                 ) : cinemas.length === 0 ? (
                     <div className="text-center py-20 bg-gray-900 rounded-2xl border border-gray-800">
@@ -92,25 +93,25 @@ const MovieDetail = () => {
                             <div
                                 key={theatre.id}
                                 onClick={() => handleCinemaClick(theatre.id)}
-                                className="bg-gray-900/50 hover:bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-800 hover:border-green-500/50 hover:shadow-green-500/10 transition-all cursor-pointer group backdrop-blur-sm"
+                                className="bg-gray-900/50 hover:bg-gray-900 p-6 rounded-xl shadow-lg border border-gray-800 hover:border-primary/50 hover:shadow-primary/10 transition-all cursor-pointer group backdrop-blur-sm"
                             >
                                 <div className="flex items-start justify-between mb-4">
                                     <div>
-                                        <h3 className="font-bold text-xl text-white group-hover:text-green-400 transition-colors">
+                                        <h3 className="font-bold text-xl text-white group-hover:text-primary transition-colors">
                                             {theatre.name}
                                         </h3>
                                         <p className="text-sm text-gray-400 flex items-center mt-2 group-hover:text-gray-300">
-                                            <i className="fas fa-location-arrow mr-2 text-green-600/70"></i>
+                                            <i className="fas fa-location-arrow mr-2 text-primary/70"></i>
                                             {theatre.location}, {theatre.city}
                                         </p>
                                     </div>
-                                    <div className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
-                                        <i className="fas fa-chevron-right text-gray-500 group-hover:text-green-400"></i>
+                                    <div className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                                        <i className="fas fa-chevron-right text-gray-500 group-hover:text-primary"></i>
                                     </div>
                                 </div>
                                 <div className="pt-4 border-t border-gray-800 flex items-center justify-between text-sm">
-                                    <span className="text-gray-500">Next Show: <span className="text-green-400 font-mono">10:00 AM</span></span>
-                                    <span className="text-green-500 font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                                    <span className="text-gray-500">Next Show: <span className="text-primary font-mono">10:00 AM</span></span>
+                                    <span className="text-primary font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
                                         Book Tickets <i className="fas fa-ticket-alt"></i>
                                     </span>
                                 </div>
